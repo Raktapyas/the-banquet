@@ -35,7 +35,7 @@
 
             <div class="sm:col-span-2">
                 <label for="path" class="block text-sm font-medium text-stone-700">Image path or URL</label>
-                <input id="path" name="path" type="text" value="{{ old('path', $image->path) }}" placeholder="/images/demo/example.svg or https://..." class="mt-1.5 block min-h-11 w-full rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
+                <input id="path" name="path" type="text" value="{{ old('path', $image->path) }}" placeholder="/images/venues/example.jpg or https://..." class="mt-1.5 block min-h-11 w-full rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 <p class="mt-1 text-xs text-stone-500">Required on create unless you upload a file.</p>
                 <x-input-error :messages="$errors->get('path')" class="mt-1" />
             </div>

@@ -14,8 +14,10 @@ class BanquetSeeder extends Seeder
      * Only the venue name, area, and district are real.
      * Capacity, price, amenities, description, and cover image are demo placeholders.
      * Phone, coordinates, map URL, and place ID stay null until verified in admin.
+     * Cover images are illustrative Pexels photos at /images/venues/{slug}.jpg
+     * (see public/images/venues/CREDITS.md).
      *
-     * @var array<string, array{capacity:int, price_range:string, hall_charge:int, amenities:list<string>, description:string, cover_image:string}>
+     * @var array<string, array{capacity:int, price_range:string, hall_charge:int, amenities:list<string>, description:string}>
      */
     private const DEMO_DETAILS = [
         'Everest Banquet' => [
@@ -24,7 +26,6 @@ class BanquetSeeder extends Seeder
             'hall_charge' => 200000,
             'amenities' => ['Parking', 'Catering', 'Air conditioning', 'Bridal room'],
             'description' => 'Demo listing for Everest Banquet in Naxal, Kathmandu. Details are placeholders until verified.',
-            'cover_image' => '/images/demo/everest-banquet.svg',
         ],
         'Godawari Village Resort' => [
             'capacity' => 800,
@@ -32,7 +33,6 @@ class BanquetSeeder extends Seeder
             'hall_charge' => 250000,
             'amenities' => ['Parking', 'Outdoor lawn', 'Catering', 'Guest rooms'],
             'description' => 'Demo listing for Godawari Village Resort, Lalitpur. Details are placeholders until verified.',
-            'cover_image' => '/images/demo/godawari-village-resort.svg',
         ],
         'Legacy Farms & Events' => [
             'capacity' => 500,
@@ -40,7 +40,6 @@ class BanquetSeeder extends Seeder
             'hall_charge' => 180000,
             'amenities' => ['Parking', 'Outdoor lawn', 'Catering', 'Generator'],
             'description' => 'Demo listing for Legacy Farms & Events, Bhaktapur. Details are placeholders until verified.',
-            'cover_image' => '/images/demo/legacy-farms-events.svg',
         ],
     ];
 
@@ -94,9 +93,11 @@ class BanquetSeeder extends Seeder
         foreach (self::VENUES as $venue) {
             $demo = self::DEMO_DETAILS[$venue['name']] ?? null;
             $areaSuffix = $venue['area'] ? " in {$venue['area']}" : '';
+            $slug = Str::slug($venue['name']);
+            $status = app()->environment('local') ? BanquetStatus::Approved : BanquetStatus::Pending;
 
             Banquet::query()->updateOrCreate(
-                ['slug' => Str::slug($venue['name'])],
+                ['slug' => $slug],
                 [
                     'name' => $venue['name'],
                     'area' => $venue['area'],
@@ -109,11 +110,11 @@ class BanquetSeeder extends Seeder
                     'longitude' => null,
                     'map_url' => null,
                     'place_id' => null,
-                    'status' => BanquetStatus::Pending,
+                    'status' => $status,
                     'description' => $demo['description']
                         ?? "Demo listing for {$venue['name']}{$areaSuffix}. Details are placeholders until verified.",
                     'amenities' => $demo['amenities'] ?? [],
-                    'cover_image' => $demo['cover_image'] ?? null,
+                    'cover_image' => "/images/venues/{$slug}.jpg",
                 ],
             );
         }

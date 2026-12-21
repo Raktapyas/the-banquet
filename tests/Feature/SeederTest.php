@@ -71,6 +71,72 @@ class SeederTest extends TestCase
     }
 
     #[Test]
+    public function it_seeds_cover_and_gallery_images_that_exist_on_disk(): void
+    {
+        $banquets = Banquet::query()->get();
+
+        $this->assertCount(34, $banquets);
+
+        foreach ($banquets as $banquet) {
+            $this->assertSame("/images/venues/{$banquet->slug}.jpg", $banquet->cover_image);
+
+            $path = public_path(ltrim((string) $banquet->cover_image, '/'));
+            $this->assertFileExists($path, "Missing cover image for {$banquet->name}.");
+            $size = getimagesize($path);
+            $this->assertNotFalse($size);
+            $this->assertSame(1200, $size[0]);
+            $this->assertSame(800, $size[1]);
+        }
+
+        $images = GalleryImage::query()->get();
+        $this->assertCount(6, $images);
+
+        foreach ($images as $image) {
+            $this->assertStringStartsWith('/images/venues/', $image->path);
+
+            $path = public_path(ltrim($image->path, '/'));
+            $this->assertFileExists($path, "Missing gallery image {$image->path}.");
+            $size = getimagesize($path);
+            $this->assertNotFalse($size);
+            $this->assertSame(900, $size[0]);
+            $this->assertSame(675, $size[1]);
+            $this->assertNotSame('', trim((string) $image->alt_text));
+            $this->assertStringNotContainsString('Placeholder', (string) $image->alt_text);
+        }
+    }
+
+    #[Test]
+    public function it_seeds_venues_as_approved_in_the_local_environment(): void
+    {
+        $this->app['env'] = 'local';
+
+        $this->seed();
+
+        $this->assertSame(34, Banquet::where('status', BanquetStatus::Approved->value)->count());
+        $this->assertSame(0, Banquet::where('status', BanquetStatus::Pending->value)->count());
+        $this->assertSame(0, Banquet::whereNotNull('phone')->count());
+    }
+
+    #[Test]
+    public function locally_seeded_venues_appear_on_the_public_listing(): void
+    {
+        $this->app['env'] = 'local';
+
+        $this->seed();
+
+        $this->get(route('banquets.index'))
+            ->assertOk()
+            ->assertSee('Aloft Kathmandu Thamel')
+            ->assertSee('Everest Banquet')
+            ->assertSee('Godawari Village Resort');
+
+        $this->get(route('banquets.index', ['district' => 'bhaktapur']))
+            ->assertOk()
+            ->assertSee('Legacy Farms & Events')
+            ->assertSee('Pavilion Himalayas');
+    }
+
+    #[Test]
     public function it_seeds_one_super_admin_and_three_demo_banquet_admins(): void
     {
         $superAdmins = User::query()->where('role', UserRole::SuperAdmin->value)->get();

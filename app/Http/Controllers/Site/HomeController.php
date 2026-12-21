@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Site;
 use App\Enums\District;
 use App\Http\Controllers\Controller;
 use App\Models\Banquet;
-use App\Models\GalleryImage;
 use App\Models\Package;
 use Illuminate\Contracts\View\View;
 
@@ -41,19 +40,10 @@ class HomeController extends Controller
             ->limit(6)
             ->get();
 
-        $gallery = GalleryImage::query()
-            ->where('is_active', true)
-            ->whereHas('banquet', fn ($query) => $query->approved())
-            ->with('banquet')
-            ->orderBy('sort_order')
-            ->limit(6)
-            ->get();
-
         return view('site.home', [
             'districtCards' => $districtCards,
             'featuredBanquets' => $featuredBanquets,
             'packages' => $packages,
-            'gallery' => $gallery,
         ]);
     }
 }

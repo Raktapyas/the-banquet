@@ -89,7 +89,7 @@
 
             <div>
                 <label for="cover_image" class="block text-sm font-medium text-stone-700">Cover image path or URL</label>
-                <input id="cover_image" name="cover_image" type="text" value="{{ old('cover_image', $banquet->cover_image) }}" placeholder="/images/demo/example.svg" class="mt-1.5 block min-h-11 w-full rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
+                <input id="cover_image" name="cover_image" type="text" value="{{ old('cover_image', $banquet->cover_image) }}" placeholder="/images/venues/example.jpg" class="mt-1.5 block min-h-11 w-full rounded-lg border-stone-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 <x-input-error :messages="$errors->get('cover_image')" class="mt-1" />
             </div>
         </div>

@@ -57,3 +57,36 @@
         }
     }
 }
+
+@layer utilities {
+    .font-devanagari {
+        font-family: 'Noto Serif Devanagari', serif;
+    }
+}
+
+/* Featured-venue ticker used on the home page. */
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}

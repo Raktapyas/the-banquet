@@ -196,7 +196,7 @@ No login. Can browse approved venues, check availability, create a guest booking
 
 Seed these **34 real venue names** exactly, assigned to the district given by the user. Do not scrape Google Maps. Do not invent real phone numbers, coordinates, map URLs, or place IDs. Those fields stay `null` until the super admin fixes them in the admin panel.
 
-All seeded venues start with **status `pending`**. They become publicly visible only after approval.
+All seeded venues start with **status `pending`** — except in the `local` environment, where seeding marks them `approved` so the demo site is populated. They become publicly visible only after approval.
 
 #### Kathmandu — 19
 
