@@ -20,9 +20,9 @@
 
     <nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 pt-6 text-sm text-stone-500 sm:px-6 lg:px-8">
         <ol class="flex flex-wrap items-center gap-1.5">
-            <li><a href="{{ route('home') }}" class="inline-flex min-h-8 items-center rounded hover:text-brand-700">Home</a></li>
+            <li><a href="{{ route('home') }}" class="inline-flex min-h-11 items-center rounded hover:text-brand-700">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="{{ route('banquets.index') }}" class="inline-flex min-h-8 items-center rounded hover:text-brand-700">Venues</a></li>
+            <li><a href="{{ route('banquets.index') }}" class="inline-flex min-h-11 items-center rounded hover:text-brand-700">Venues</a></li>
             <li aria-hidden="true">/</li>
             <li class="truncate font-medium text-stone-700" aria-current="page">{{ $banquet->name }}</li>
         </ol>
@@ -37,6 +37,7 @@
                         alt="Photo of {{ $banquet->name }}"
                         width="1200"
                         height="675"
+                        fetchpriority="high"
                         class="h-full w-full object-cover"
                     >
                 @else
@@ -173,6 +174,7 @@
                                     width="600"
                                     height="450"
                                     loading="lazy"
+                                    decoding="async"
                                     class="aspect-[4/3] h-full w-full object-cover"
                                 >
                             </figure>
@@ -278,4 +280,29 @@
             </section>
         </div>
     </div>
+
+    <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden" aria-label="Venue booking actions">
+        <div class="mx-auto flex max-w-2xl gap-2.5">
+            <a href="{{ route('bookings.create', $banquet) }}" class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
+                <x-icon name="calendar" class="h-5 w-5" />
+                Check availability
+            </a>
+            @if ($telHref)
+                <a href="{{ $telHref }}" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-brand-700 ring-1 ring-stone-300 hover:bg-stone-50">
+                    <x-icon name="phone" class="h-5 w-5" />
+                    Call
+                </a>
+            @elseif ($whatsappHref)
+                <a href="{{ $whatsappHref }}" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-brand-700 ring-1 ring-stone-300 hover:bg-stone-50">
+                    <x-icon name="chat" class="h-5 w-5" />
+                    WhatsApp
+                </a>
+            @else
+                <a href="{{ $inquiryUrl }}" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-brand-700 ring-1 ring-stone-300 hover:bg-stone-50">
+                    Enquire
+                </a>
+            @endif
+        </div>
+    </nav>
+    <div class="h-24 lg:hidden" aria-hidden="true"></div>
 @endsection

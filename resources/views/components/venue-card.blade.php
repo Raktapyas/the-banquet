@@ -14,6 +14,7 @@
                 width="800"
                 height="500"
                 loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             >
         @else

@@ -2,12 +2,14 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>@hasSection('title'){{ trim($__env->yieldContent('title')) }} — @endif{{ config('app.name', 'The Banquet') }}</title>
         <meta name="description" content="@hasSection('meta_description'){{ trim($__env->yieldContent('meta_description')) }}@else Find and book banquet halls across Kathmandu, Lalitpur, and Bhaktapur.@endif">
         @stack('meta')
+
+        @include('partials.pwa-head')
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700|playfair-display:500,600,700&display=swap" rel="stylesheet" />
@@ -19,7 +21,7 @@
             Skip to content
         </a>
 
-        <header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/95 backdrop-blur">
+        <header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur">
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 <a href="{{ route('home') }}" class="flex min-h-11 items-center gap-2.5 rounded-lg" aria-label="The Banquet home">
                     <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-900 text-amber-200 shadow-sm">
@@ -219,7 +221,7 @@
             </div>
 
             <div class="border-t border-white/10">
-                <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+                <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
                     <p>&copy; {{ date('Y') }} {{ config('app.name', 'The Banquet') }}. All rights reserved.</p>
                     <p>Serving Kathmandu, Lalitpur &amp; Bhaktapur.</p>
                 </div>

@@ -41,7 +41,7 @@
 
             <div x-show="sidebarOpen" x-cloak class="fixed inset-0 z-40 lg:hidden" aria-hidden="true">
                 <div class="absolute inset-0 bg-black/50" @click="sidebarOpen = false"></div>
-                <aside class="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-brand-950 shadow-xl">
+                <aside id="admin-sidebar" class="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-brand-950 shadow-xl">
                     <div class="flex h-16 items-center justify-between border-b border-white/10 px-4">
                         <div class="flex items-center gap-2.5">
                             <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-amber-200">
@@ -62,7 +62,7 @@
 
             <div class="flex min-w-0 flex-1 flex-col">
                 <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-stone-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-                    <button type="button" @click="sidebarOpen = true" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-stone-700 ring-1 ring-stone-200 lg:hidden">
+                    <button type="button" @click="sidebarOpen = true" :aria-expanded="sidebarOpen.toString()" aria-controls="admin-sidebar" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-stone-700 ring-1 ring-stone-200 lg:hidden">
                         <span class="sr-only">Open navigation</span>
                         <x-icon name="menu" class="h-5 w-5" />
                     </button>

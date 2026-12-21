@@ -77,6 +77,35 @@ class AdminAccessTest extends TestCase
     }
 
     #[Test]
+    public function super_admin_dashboard_shows_a_site_qr_share_card(): void
+    {
+        $superAdmin = $this->makeSuperAdmin();
+
+        $response = $this->actingAs($superAdmin)->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertSee('Share The Banquet');
+        $response->assertSee('QR code for the public site');
+        $response->assertSee('<svg', false);
+        $response->assertSee('aria-label="QR code for the public site"', false);
+        $response->assertSee(route('home'));
+    }
+
+    #[Test]
+    public function banquet_admin_dashboard_does_not_show_the_site_qr_share_card(): void
+    {
+        $admin = $this->makeBanquetAdmin($this->makeBanquet([
+            'status' => BanquetStatus::Approved,
+        ]));
+
+        $response = $this->actingAs($admin)->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertDontSee('Share The Banquet');
+        $response->assertDontSee('QR code for the public site');
+    }
+
+    #[Test]
     public function banquet_admin_cannot_access_site_settings(): void
     {
         $admin = $this->makeBanquetAdmin($this->makeBanquet());

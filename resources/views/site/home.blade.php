@@ -242,6 +242,7 @@
                                 width="600"
                                 height="450"
                                 loading="lazy"
+                                decoding="async"
                                 class="aspect-[4/3] h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             >
                             <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-xs font-semibold text-white">

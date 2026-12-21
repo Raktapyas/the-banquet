@@ -48,6 +48,18 @@
                 </div>
             </section>
 
+            <section aria-labelledby="share-site-heading" class="flex flex-col gap-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:flex-row sm:items-center sm:p-6">
+                <x-qr-code :text="route('home')" label="QR code for the public site" class="h-40 w-40 shrink-0" />
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-700">Share The Banquet</p>
+                    <h2 id="share-site-heading" class="mt-1 font-display text-xl font-semibold text-stone-900">QR code for the public site</h2>
+                    <p class="mt-2 max-w-xl text-sm leading-relaxed text-stone-600">
+                        Add this code to flyers, cards, and venue signage so guests can open The Banquet on their phones.
+                    </p>
+                    <p class="mt-2 text-sm font-semibold text-stone-700">{{ route('home') }}</p>
+                </div>
+            </section>
+
             <section aria-labelledby="pending-venues-heading" class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>

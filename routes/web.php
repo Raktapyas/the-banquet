@@ -14,6 +14,7 @@ use App\Http\Controllers\Site\BanquetController;
 use App\Http\Controllers\Site\BookingController as PublicBookingController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\ManifestController;
 use App\Http\Controllers\Site\PaymentController as PublicPaymentController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,7 @@ Route::post('/bookings/{booking:booking_code}/pay/{provider}', [PublicPaymentCon
 Route::post('/bookings/{booking:booking_code}/check-payment', [PublicPaymentController::class, 'checkPayment'])->middleware('throttle:10,1')->name('bookings.check-payment');
 Route::get('/payments/esewa/return', [PublicPaymentController::class, 'esewaReturn'])->name('payments.esewa.return');
 Route::get('/payments/khalti/return', [PublicPaymentController::class, 'khaltiReturn'])->name('payments.khalti.return');
+Route::get('/manifest.webmanifest', ManifestController::class)->name('manifest');
 Route::get('/contact', ContactController::class)->name('contact');
 
 Route::middleware(['auth', 'verified'])->group(function () {

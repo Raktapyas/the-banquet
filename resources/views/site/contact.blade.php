@@ -111,5 +111,19 @@
                 </p>
             </div>
         </div>
+
+        <section class="mt-10 grid gap-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:grid-cols-[auto_1fr] sm:items-center sm:p-6" aria-labelledby="share-heading">
+            <x-qr-code :text="route('home')" label="QR code to open The Banquet" class="h-44 w-44 justify-self-center sm:justify-self-start" />
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-700">Share The Banquet</p>
+                <h2 id="share-heading" class="mt-1 font-display text-2xl font-semibold text-stone-900">Scan to open the site on your phone</h2>
+                <p class="mt-2 max-w-xl text-sm leading-relaxed text-stone-600">
+                    Point your phone camera at the code to open The Banquet. Share it with friends or add it to event invites.
+                </p>
+                <p class="mt-3 text-sm">
+                    <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center break-all rounded-lg font-semibold text-brand-700 hover:text-brand-800">{{ route('home') }}</a>
+                </p>
+            </div>
+        </section>
     </div>
 @endsection

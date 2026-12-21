@@ -278,6 +278,70 @@ class PublicSiteTest extends TestCase
     }
 
     #[Test]
+    public function venue_detail_shows_a_mobile_booking_action_bar(): void
+    {
+        $banquet = $this->makeBanquet([
+            'name' => 'Everest Grand Hall',
+            'slug' => 'everest-grand-hall',
+            'phone' => '+977-9800000001',
+        ]);
+
+        $response = $this->get(route('banquets.show', $banquet));
+
+        $response->assertOk();
+        $response->assertSee('aria-label="Venue booking actions"', false);
+        $response->assertSee('Check availability');
+        $response->assertSee('tel:+9779800000001', false);
+        $response->assertSee('env(safe-area-inset-bottom)', false);
+        $response->assertSee('h-24 lg:hidden', false);
+    }
+
+    #[Test]
+    public function venue_detail_uses_the_site_phone_in_the_mobile_action_bar_when_venue_has_none(): void
+    {
+        $banquet = $this->makeBanquet(['name' => 'No Phone Hall', 'slug' => 'no-phone-hall', 'phone' => null]);
+
+        $response = $this->get(route('banquets.show', $banquet));
+
+        $response->assertOk();
+        $response->assertSee('aria-label="Venue booking actions"', false);
+        $response->assertSee('tel:+9779800000000', false);
+    }
+
+    #[Test]
+    public function venue_and_booking_pages_use_thumb_sized_breadcrumb_links(): void
+    {
+        $banquet = $this->makeBanquet(['name' => 'Breadcrumb Hall', 'slug' => 'breadcrumb-hall']);
+
+        $venueResponse = $this->get(route('banquets.show', $banquet));
+        $bookingResponse = $this->get(route('bookings.create', $banquet));
+
+        $venueResponse->assertOk();
+        $bookingResponse->assertOk();
+
+        foreach ([$venueResponse, $bookingResponse] as $response) {
+            $response->assertSee('inline-flex min-h-11 items-center rounded hover:text-brand-700', false);
+            $response->assertDontSee('inline-flex min-h-8 items-center rounded hover:text-brand-700', false);
+        }
+    }
+
+    #[Test]
+    public function venue_detail_cover_prioritizes_the_lcp_image(): void
+    {
+        $banquet = $this->makeBanquet([
+            'name' => 'LCP Hall',
+            'slug' => 'lcp-hall',
+            'cover_image' => '/images/demo/everest-banquet-1.svg',
+        ]);
+
+        $response = $this->get(route('banquets.show', $banquet));
+
+        $response->assertOk();
+        $response->assertSee('fetchpriority="high"', false);
+        $response->assertSee('/images/demo/everest-banquet-1.svg', false);
+    }
+
+    #[Test]
     public function contact_page_shows_tap_to_call_messaging_and_map_embed(): void
     {
         $response = $this->get(route('contact'));
@@ -319,6 +383,20 @@ class PublicSiteTest extends TestCase
         $response->assertOk();
         $response->assertDontSee('Enquiring about');
         $response->assertDontSee('Pending Palace');
+    }
+
+    #[Test]
+    public function contact_page_shows_a_share_qr_for_the_site_url(): void
+    {
+        $response = $this->get(route('contact'));
+
+        $response->assertOk();
+        $response->assertSee('Share The Banquet');
+        $response->assertSee('Scan to open the site on your phone');
+        $response->assertSee('<svg', false);
+        $response->assertSee('aria-label="QR code to open The Banquet"', false);
+        $response->assertSee('href="'.route('home').'"', false);
+        $response->assertSee('Point your phone camera at the code to open The Banquet.');
     }
 
     #[Test]

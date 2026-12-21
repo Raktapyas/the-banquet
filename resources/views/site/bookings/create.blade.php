@@ -22,11 +22,11 @@
 
     <nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 pt-6 text-sm text-stone-500 sm:px-6 lg:px-8">
         <ol class="flex flex-wrap items-center gap-1.5">
-            <li><a href="{{ route('home') }}" class="inline-flex min-h-8 items-center rounded hover:text-brand-700">Home</a></li>
+            <li><a href="{{ route('home') }}" class="inline-flex min-h-11 items-center rounded hover:text-brand-700">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="{{ route('banquets.index') }}" class="inline-flex min-h-8 items-center rounded hover:text-brand-700">Venues</a></li>
+            <li><a href="{{ route('banquets.index') }}" class="inline-flex min-h-11 items-center rounded hover:text-brand-700">Venues</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="{{ route('banquets.show', $banquet) }}" class="inline-flex min-h-8 items-center rounded hover:text-brand-700">{{ $banquet->name }}</a></li>
+            <li><a href="{{ route('banquets.show', $banquet) }}" class="inline-flex min-h-11 items-center rounded hover:text-brand-700">{{ $banquet->name }}</a></li>
             <li aria-hidden="true">/</li>
             <li class="truncate font-medium text-stone-700" aria-current="page">Book</li>
         </ol>
