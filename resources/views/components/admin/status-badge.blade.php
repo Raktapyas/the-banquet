@@ -5,40 +5,39 @@
 
     if ($status instanceof \App\Enums\BanquetStatus) {
         $tone = match ($status) {
-            \App\Enums\BanquetStatus::Pending => 'amber',
-            \App\Enums\BanquetStatus::Approved => 'emerald',
-            \App\Enums\BanquetStatus::Rejected => 'rose',
+            \App\Enums\BanquetStatus::Pending => 'marigold',
+            \App\Enums\BanquetStatus::Approved => 'pine',
+            \App\Enums\BanquetStatus::Rejected => 'terracotta',
         };
     } elseif ($status instanceof \App\Enums\BookingStatus) {
         $tone = match ($status) {
-            \App\Enums\BookingStatus::PendingPayment => 'amber',
-            \App\Enums\BookingStatus::PendingApproval => 'sky',
-            \App\Enums\BookingStatus::Confirmed => 'emerald',
-            \App\Enums\BookingStatus::Rejected => 'rose',
-            \App\Enums\BookingStatus::Cancelled, \App\Enums\BookingStatus::Expired => 'stone',
+            \App\Enums\BookingStatus::PendingPayment,
+            \App\Enums\BookingStatus::PendingApproval => 'marigold',
+            \App\Enums\BookingStatus::Confirmed => 'pine',
+            \App\Enums\BookingStatus::Rejected,
+            \App\Enums\BookingStatus::Cancelled => 'terracotta',
+            \App\Enums\BookingStatus::Expired => 'muted',
         };
     } elseif ($status instanceof \App\Enums\PaymentStatus) {
         $tone = match ($status) {
-            \App\Enums\PaymentStatus::Initiated => 'stone',
-            \App\Enums\PaymentStatus::Pending => 'amber',
-            \App\Enums\PaymentStatus::Success => 'emerald',
-            \App\Enums\PaymentStatus::Failed => 'rose',
-            \App\Enums\PaymentStatus::Refunded => 'violet',
+            \App\Enums\PaymentStatus::Pending => 'marigold',
+            \App\Enums\PaymentStatus::Success => 'pine',
+            \App\Enums\PaymentStatus::Failed,
+            \App\Enums\PaymentStatus::Refunded => 'terracotta',
+            \App\Enums\PaymentStatus::Initiated => 'muted',
         };
     } else {
-        $tone = 'stone';
+        $tone = 'muted';
     }
 
     $toneClasses = match ($tone) {
-        'amber' => 'bg-amber-50 text-amber-800 ring-amber-200',
-        'emerald' => 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-        'rose' => 'bg-rose-50 text-rose-700 ring-rose-200',
-        'sky' => 'bg-sky-50 text-sky-700 ring-sky-200',
-        'violet' => 'bg-violet-50 text-violet-700 ring-violet-200',
-        default => 'bg-stone-100 text-stone-700 ring-stone-200',
+        'marigold' => 'bg-espresso-deep border border-marigold-gold/60 text-marigold-gold',
+        'pine' => 'bg-himalayan-pine text-on-himalayan-pine',
+        'terracotta' => 'bg-espresso-deep border border-terracotta/60 text-terracotta',
+        default => 'bg-espresso border border-gold-hairline/25 text-on-espresso-muted',
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset {$toneClasses}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 font-label text-label-md {$toneClasses}"]) }}>
     {{ $label }}
 </span>

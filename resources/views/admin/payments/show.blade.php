@@ -3,112 +3,128 @@
 @section('title', 'Payment #'.$payment->getKey())
 
 @section('content')
-    <div class="space-y-6">
-        <div>
-            <a href="{{ route('admin.payments.index') }}" class="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-700">
+    <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-2 border-b border-gold-hairline/25 pb-6">
+            <a href="{{ route('admin.payments.index') }}" class="inline-flex min-h-9 items-center gap-1.5 self-start font-label text-label-md text-marigold-gold hover:underline">
                 ← Back to payments
             </a>
-            <div class="mt-2 flex flex-wrap items-center gap-3">
-                <h1 class="font-display text-3xl font-semibold tracking-tight text-stone-900">Payment #{{ $payment->getKey() }}</h1>
+            <span class="font-eyebrow text-eyebrow uppercase text-marigold-gold">Settlement Record</span>
+            <div class="flex flex-wrap items-center gap-3">
+                <h1 class="font-headline text-headline-lg-mobile text-on-espresso tabular-nums md:text-headline-lg">Payment #{{ $payment->getKey() }}</h1>
                 <x-admin.status-badge :status="$payment->status" />
             </div>
-            <p class="mt-1 text-sm text-stone-600">
+            <p class="font-body text-body-md text-on-espresso-muted">
                 {{ $payment->provider->label() }} · NPR {{ number_format((float) $payment->amount, 2) }} {{ $payment->currency }}
             </p>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-3">
-            <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-6 lg:col-span-2" aria-labelledby="payment-details-heading">
-                <h2 id="payment-details-heading" class="font-display text-xl font-semibold text-stone-900">Payment details</h2>
+        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <section class="rounded-3xl border border-gold-hairline/25 bg-espresso-panel p-5 ledger-shadow sm:p-6 lg:col-span-8" aria-labelledby="payment-details-heading">
+                <div class="flex flex-col gap-1 border-b border-gold-hairline/20 pb-4">
+                    <span class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Gateway</span>
+                    <h2 id="payment-details-heading" class="font-headline text-headline-sm text-on-espresso">Payment details</h2>
+                </div>
 
-                <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+                <dl class="mt-4 grid gap-5 sm:grid-cols-2">
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Provider</dt>
-                        <dd class="mt-1 font-medium text-stone-900">{{ $payment->provider->label() }}</dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Provider</dt>
+                        <dd class="mt-1.5 font-title text-title-md text-on-espresso">{{ $payment->provider->label() }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Amount</dt>
-                        <dd class="mt-1 font-medium text-stone-900">NPR {{ number_format((float) $payment->amount, 2) }} {{ $payment->currency }}</dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Amount</dt>
+                        <dd class="mt-1.5 font-title text-title-md tabular-nums text-on-espresso">NPR {{ number_format((float) $payment->amount, 2) }} {{ $payment->currency }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Status</dt>
-                        <dd class="mt-1"><x-admin.status-badge :status="$payment->status" /></dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Status</dt>
+                        <dd class="mt-1.5"><x-admin.status-badge :status="$payment->status" /></dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Paid at</dt>
-                        <dd class="mt-1 font-medium text-stone-900">{{ $payment->paid_at?->format('M j, Y g:i A') ?? '—' }}</dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Paid at</dt>
+                        <dd class="mt-1.5 font-body text-body-md tabular-nums text-on-espresso">{{ $payment->paid_at?->format('M j, Y g:i A') ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Transaction reference</dt>
-                        <dd class="mt-1 break-all font-medium text-stone-900">{{ $payment->transaction_uuid ?: '—' }}</dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Transaction reference</dt>
+                        <dd class="mt-1.5 break-all font-label text-label-md tabular-nums text-on-espresso">{{ $payment->transaction_uuid ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Provider transaction ID</dt>
-                        <dd class="mt-1 break-all font-medium text-stone-900">{{ $payment->provider_transaction_id ?: '—' }}</dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Provider transaction ID</dt>
+                        <dd class="mt-1.5 break-all font-label text-label-md tabular-nums text-on-espresso">{{ $payment->provider_transaction_id ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Provider pidx</dt>
-                        <dd class="mt-1 break-all font-medium text-stone-900">{{ $payment->provider_pidx ?: '—' }}</dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Provider pidx</dt>
+                        <dd class="mt-1.5 break-all font-label text-label-md tabular-nums text-on-espresso">{{ $payment->provider_pidx ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Created</dt>
-                        <dd class="mt-1 font-medium text-stone-900">{{ $payment->created_at?->format('M j, Y g:i A') }}</dd>
+                        <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Created</dt>
+                        <dd class="mt-1.5 font-body text-body-md tabular-nums text-on-espresso">{{ $payment->created_at?->format('M j, Y g:i A') }}</dd>
                     </div>
                 </dl>
             </section>
 
-            <div class="space-y-6">
-                <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200" aria-labelledby="payment-booking-heading">
-                    <h2 id="payment-booking-heading" class="font-display text-xl font-semibold text-stone-900">Booking</h2>
+            <aside class="flex flex-col gap-6 lg:col-span-4">
+                <section class="rounded-3xl border border-gold-hairline/25 bg-espresso-panel p-5 ledger-shadow sm:p-6" aria-labelledby="payment-booking-heading">
+                    <div class="flex flex-col gap-1 border-b border-gold-hairline/20 pb-4">
+                        <span class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Linked</span>
+                        <h2 id="payment-booking-heading" class="font-headline text-headline-sm text-on-espresso">Booking</h2>
+                    </div>
                     @if ($payment->booking)
-                        <dl class="mt-4 space-y-3 text-sm">
+                        <dl class="mt-4 space-y-4">
                             <div>
-                                <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Booking code</dt>
-                                <dd class="mt-1">
-                                    <a href="{{ route('admin.bookings.show', $payment->booking) }}" class="font-semibold text-brand-700 hover:text-brand-800">
+                                <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Booking code</dt>
+                                <dd class="mt-1.5">
+                                    <a href="{{ route('admin.bookings.show', $payment->booking) }}" class="font-label text-label-md tabular-nums text-marigold-gold hover:underline">
                                         {{ $payment->booking->booking_code }}
                                     </a>
                                 </dd>
                             </div>
                             <div>
-                                <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Customer</dt>
-                                <dd class="mt-1 font-medium text-stone-900">{{ $payment->booking->customer_name }}</dd>
+                                <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Customer</dt>
+                                <dd class="mt-1.5 font-title text-title-md text-on-espresso">{{ $payment->booking->customer_name }}</dd>
                             </div>
                             <div>
-                                <dt class="text-xs font-semibold uppercase tracking-wide text-stone-500">Event</dt>
-                                <dd class="mt-1 font-medium text-stone-900">
+                                <dt class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Event</dt>
+                                <dd class="mt-1.5 font-body text-body-md tabular-nums text-on-espresso">
                                     {{ $payment->booking->event_date->format('M j, Y') }} · {{ $payment->booking->slotLabel() }}
                                 </dd>
                             </div>
                         </dl>
                     @else
-                        <p class="mt-4 text-sm text-stone-600">This payment is not linked to a booking.</p>
+                        <p class="mt-4 font-body text-body-sm text-on-espresso-muted">This payment is not linked to a booking.</p>
                     @endif
                 </section>
 
-                <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200" aria-labelledby="payment-venue-heading">
-                    <h2 id="payment-venue-heading" class="font-display text-xl font-semibold text-stone-900">Venue</h2>
-                    <p class="mt-3 text-sm font-medium text-stone-900">{{ $payment->banquet?->name ?? '—' }}</p>
+                <section class="rounded-3xl border border-gold-hairline/25 bg-espresso-panel p-5 ledger-shadow sm:p-6" aria-labelledby="payment-venue-heading">
+                    <div class="flex flex-col gap-1 border-b border-gold-hairline/20 pb-4">
+                        <span class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Venue</span>
+                        <h2 id="payment-venue-heading" class="font-headline text-headline-sm text-on-espresso">Venue</h2>
+                    </div>
+                    <p class="mt-3 font-title text-title-md text-on-espresso">{{ $payment->banquet?->name ?? '—' }}</p>
                 </section>
-            </div>
+            </aside>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-2">
-            <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-6" aria-labelledby="request-payload-heading">
-                <h2 id="request-payload-heading" class="font-display text-xl font-semibold text-stone-900">Request payload</h2>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <section class="rounded-3xl border border-gold-hairline/25 bg-espresso-panel p-5 ledger-shadow sm:p-6" aria-labelledby="request-payload-heading">
+                <div class="flex flex-col gap-1 border-b border-gold-hairline/20 pb-4">
+                    <span class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Raw</span>
+                    <h2 id="request-payload-heading" class="font-headline text-headline-sm text-on-espresso">Request payload</h2>
+                </div>
                 @if ($payment->request_payload)
-                    <pre class="mt-4 overflow-x-auto rounded-xl bg-stone-950 p-4 text-xs leading-relaxed text-stone-100">{{ json_encode($payment->request_payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
+                    <pre class="mt-4 overflow-x-auto rounded-2xl border border-gold-hairline/20 bg-espresso-deep p-4 text-xs leading-relaxed text-on-espresso">{{ json_encode($payment->request_payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
                 @else
-                    <p class="mt-4 text-sm text-stone-600">No request payload stored.</p>
+                    <p class="mt-4 font-body text-body-sm text-on-espresso-muted">No request payload stored.</p>
                 @endif
             </section>
 
-            <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-6" aria-labelledby="response-payload-heading">
-                <h2 id="response-payload-heading" class="font-display text-xl font-semibold text-stone-900">Response payload</h2>
+            <section class="rounded-3xl border border-gold-hairline/25 bg-espresso-panel p-5 ledger-shadow sm:p-6" aria-labelledby="response-payload-heading">
+                <div class="flex flex-col gap-1 border-b border-gold-hairline/20 pb-4">
+                    <span class="font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Raw</span>
+                    <h2 id="response-payload-heading" class="font-headline text-headline-sm text-on-espresso">Response payload</h2>
+                </div>
                 @if ($payment->response_payload)
-                    <pre class="mt-4 overflow-x-auto rounded-xl bg-stone-950 p-4 text-xs leading-relaxed text-stone-100">{{ json_encode($payment->response_payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
+                    <pre class="mt-4 overflow-x-auto rounded-2xl border border-gold-hairline/20 bg-espresso-deep p-4 text-xs leading-relaxed text-on-espresso">{{ json_encode($payment->response_payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
                 @else
-                    <p class="mt-4 text-sm text-stone-600">No response payload stored.</p>
+                    <p class="mt-4 font-body text-body-sm text-on-espresso-muted">No response payload stored.</p>
                 @endif
             </section>
         </div>

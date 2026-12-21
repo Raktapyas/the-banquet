@@ -3,28 +3,28 @@
 @section('title', 'Edit '.$banquet->name)
 
 @section('content')
-    <div class="space-y-6">
-        <div>
-            <a href="{{ route('admin.banquets.index') }}" class="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-700">
+    <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-4">
+            <a href="{{ route('admin.banquets.index') }}" class="inline-flex min-h-9 items-center gap-1.5 self-start font-label text-label-md text-marigold-gold hover:underline">
                 ← Back to venues
             </a>
-            <div class="mt-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
+            <div class="flex flex-col justify-between gap-4 border-b border-gold-hairline/25 pb-6 md:flex-row md:items-end">
+                <div class="flex flex-col gap-2">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h1 class="font-display text-3xl font-semibold tracking-tight text-stone-900">{{ $banquet->name }}</h1>
+                        <h1 class="font-headline text-headline-lg-mobile text-on-espresso md:text-headline-lg">{{ $banquet->name }}</h1>
                         <x-admin.status-badge :status="$banquet->status" />
                     </div>
-                    <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-stone-600">
-                        <x-district-badge :district="$banquet->district" />
+                    <div class="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-espresso-muted">
+                        <x-admin.district-badge :district="$banquet->district" />
                         <span>{{ $banquet->area ? $banquet->area.', ' : '' }}{{ $banquet->district->label() }}</span>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-2.5">
                     @if ($banquet->isApproved())
-                        <a href="{{ route('banquets.show', $banquet) }}" class="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-white px-4 text-sm font-semibold text-brand-700 ring-1 ring-stone-300 hover:bg-stone-50">
+                        <a href="{{ route('banquets.show', $banquet) }}" class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold-hairline/30 bg-espresso px-4 font-label text-label-md text-on-espresso transition-colors duration-state-change hover:border-gold-hairline/55">
                             View public page
-                            <x-icon name="arrow-up-right" class="h-4 w-4" />
+                            <x-icon name="arrow-up-right" class="h-4 w-4 text-marigold-gold" />
                         </a>
                     @endif
 
@@ -32,7 +32,7 @@
                         @if ($banquet->status !== App\Enums\BanquetStatus::Approved)
                             <form method="POST" action="{{ route('admin.banquets.approve', $banquet) }}">
                                 @csrf
-                                <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700">
+                                <button type="submit" class="inline-flex min-h-11 items-center rounded-full bg-marigold-gold px-5 font-label text-label-md text-on-marigold-gold transition-transform duration-state-change hover:-translate-y-0.5 hover:brightness-105">
                                     Approve venue
                                 </button>
                             </form>
@@ -43,7 +43,7 @@
                         @if ($banquet->status !== App\Enums\BanquetStatus::Rejected)
                             <form method="POST" action="{{ route('admin.banquets.reject', $banquet) }}">
                                 @csrf
-                                <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-white px-4 text-sm font-semibold text-rose-700 ring-1 ring-rose-200 hover:bg-rose-50">
+                                <button type="submit" class="inline-flex min-h-11 items-center rounded-full border border-terracotta/45 bg-espresso px-4 font-label text-label-md text-terracotta transition-colors duration-state-change hover:bg-terracotta/10">
                                     Reject venue
                                 </button>
                             </form>
@@ -53,7 +53,7 @@
             </div>
 
             @if (auth()->user()->isBanquetAdmin())
-                <p class="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">
+                <p class="rounded-2xl border border-marigold-gold/35 bg-primary/25 px-4 py-3 font-body text-body-sm text-on-espresso-muted">
                     Changes save immediately. Public visibility is controlled by a super admin's approval.
                 </p>
             @endif
@@ -62,13 +62,14 @@
         @include('admin.banquets._form', ['banquet' => $banquet, 'districts' => $districts])
 
         @can('delete', $banquet)
-            <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 sm:p-6">
-                <h2 class="font-display text-xl font-semibold text-rose-900">Delete venue</h2>
-                <p class="mt-1 text-sm text-rose-800">Soft-deletes the venue so it is removed from public listings and admin management.</p>
+            <div class="rounded-3xl border border-terracotta/35 bg-terracotta/5 p-5 sm:p-6">
+                <span class="font-eyebrow text-eyebrow uppercase text-terracotta">Danger zone</span>
+                <h2 class="mt-1 font-headline text-headline-sm text-on-espresso">Delete venue</h2>
+                <p class="mt-1 font-body text-body-sm text-on-espresso-muted">Soft-deletes the venue so it is removed from public listings and admin management.</p>
                 <form method="POST" action="{{ route('admin.banquets.destroy', $banquet) }}" class="mt-4" onsubmit="return confirm('Delete this venue?');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-rose-700 px-4 text-sm font-semibold text-white hover:bg-rose-800">
+                    <button type="submit" class="inline-flex min-h-11 items-center rounded-full border border-terracotta/60 bg-terracotta/15 px-5 font-label text-label-md text-terracotta transition-colors duration-state-change hover:bg-terracotta/25">
                         Delete venue
                     </button>
                 </form>

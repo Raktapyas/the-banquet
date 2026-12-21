@@ -3,11 +3,12 @@
 @section('title', 'Venues')
 
 @section('content')
-    <div class="space-y-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <h1 class="font-display text-3xl font-semibold tracking-tight text-stone-900">Venues</h1>
-                <p class="mt-1 text-sm text-stone-600">
+    <div class="flex flex-col gap-6">
+        <div class="flex flex-col justify-between gap-4 border-b border-gold-hairline/25 pb-6 md:flex-row md:items-end">
+            <div class="flex flex-col gap-2">
+                <span class="font-eyebrow text-eyebrow uppercase text-marigold-gold">Directory</span>
+                <h1 class="font-headline text-headline-lg-mobile text-on-espresso md:text-headline-lg">Venues</h1>
+                <p class="max-w-prose font-body text-body-md text-on-espresso-muted">
                     @if (auth()->user()->isSuperAdmin())
                         Review, approve, and manage every banquet on the platform.
                     @else
@@ -17,8 +18,8 @@
             </div>
 
             @can('create', App\Models\Banquet::class)
-                <a href="{{ route('admin.banquets.create') }}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800">
-                    <x-icon name="sparkles" class="h-4 w-4" />
+                <a href="{{ route('admin.banquets.create') }}" class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-marigold-gold px-5 font-label text-label-md text-on-marigold-gold transition-transform duration-state-change hover:-translate-y-0.5 hover:brightness-105 md:self-auto">
+                    <x-icon name="plus" class="h-4 w-4" />
                     New venue
                 </a>
             @endcan
@@ -28,9 +29,9 @@
             <a
                 href="{{ route('admin.banquets.index') }}"
                 @class([
-                    'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ring-1 transition',
-                    'bg-brand-800 text-white ring-brand-800' => $status === null,
-                    'bg-white text-stone-700 ring-stone-200 hover:bg-stone-50' => $status !== null,
+                    'inline-flex min-h-11 items-center rounded-full border px-4 font-label text-label-md transition-colors duration-state-change',
+                    'border-marigold-gold bg-marigold-gold text-on-marigold-gold' => $status === null,
+                    'border-gold-hairline/25 bg-espresso-panel text-on-espresso-muted hover:border-gold-hairline/55 hover:text-on-espresso' => $status !== null,
                 ])
             >
                 All
@@ -39,9 +40,9 @@
                 <a
                     href="{{ route('admin.banquets.index', ['status' => $option->value]) }}"
                     @class([
-                        'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ring-1 transition',
-                        'bg-brand-800 text-white ring-brand-800' => $status === $option,
-                        'bg-white text-stone-700 ring-stone-200 hover:bg-stone-50' => $status !== $option,
+                        'inline-flex min-h-11 items-center rounded-full border px-4 font-label text-label-md transition-colors duration-state-change',
+                        'border-marigold-gold bg-marigold-gold text-on-marigold-gold' => $status === $option,
+                        'border-gold-hairline/25 bg-espresso-panel text-on-espresso-muted hover:border-gold-hairline/55 hover:text-on-espresso' => $status !== $option,
                     ])
                 >
                     {{ $option->label() }}
@@ -49,14 +50,14 @@
             @endforeach
         </div>
 
-        <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-200">
+        <div class="overflow-hidden rounded-3xl border border-gold-hairline/25 bg-espresso-panel ledger-shadow">
             @if ($banquets->isEmpty())
-                <div class="p-10 text-center">
-                    <span class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                <div class="flex flex-col items-center p-10 text-center">
+                    <span class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold-hairline/35 bg-espresso text-marigold-gold">
                         <x-icon name="building" class="h-6 w-6" />
                     </span>
-                    <h2 class="mt-4 font-display text-xl font-semibold text-stone-900">No venues found</h2>
-                    <p class="mx-auto mt-2 max-w-md text-sm text-stone-600">
+                    <h2 class="mt-4 font-headline text-headline-sm text-on-espresso">No venues found</h2>
+                    <p class="mx-auto mt-2 max-w-md font-body text-body-sm text-on-espresso-muted">
                         @if ($status)
                             No venues match this status filter.
                         @else
@@ -66,51 +67,63 @@
                 </div>
             @else
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
-                        <thead class="bg-stone-50 text-xs uppercase tracking-wide text-stone-500">
-                            <tr>
-                                <th class="px-4 py-3 font-semibold">Venue</th>
-                                <th class="px-4 py-3 font-semibold">District</th>
-                                <th class="px-4 py-3 font-semibold">Capacity</th>
-                                <th class="px-4 py-3 font-semibold">Status</th>
-                                <th class="px-4 py-3 font-semibold">Content</th>
-                                <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                    <table class="min-w-full border-collapse text-left">
+                        <thead>
+                            <tr class="border-b border-gold-hairline/20">
+                                <th class="py-3.5 pl-6 pr-3 font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Venue</th>
+                                <th class="px-3 py-3.5 font-eyebrow text-eyebrow uppercase text-on-espresso-muted">District</th>
+                                <th class="px-3 py-3.5 font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Capacity</th>
+                                <th class="px-3 py-3.5 font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Status</th>
+                                <th class="px-3 py-3.5 font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Content</th>
+                                <th class="py-3.5 pl-3 pr-6 text-right font-eyebrow text-eyebrow uppercase text-on-espresso-muted">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-stone-100">
+                        <tbody class="divide-y divide-gold-hairline/15">
                             @foreach ($banquets as $banquet)
-                                <tr>
-                                    <td class="px-4 py-4">
-                                        <a href="{{ route('admin.banquets.edit', $banquet) }}" class="font-semibold text-stone-900 hover:text-brand-700">{{ $banquet->name }}</a>
-                                        <p class="mt-0.5 text-xs text-stone-500">
-                                            {{ $banquet->area ? $banquet->area.' · ' : '' }}/{{ $banquet->slug }}
-                                        </p>
+                                @php $cover = $banquet->coverImageUrl(); @endphp
+                                <tr class="transition-colors duration-state-change hover:bg-espresso/50">
+                                    <td class="py-4 pl-6 pr-3">
+                                        <div class="flex items-center gap-3">
+                                            @if ($cover)
+                                                <img src="{{ $cover }}" alt="Photo of {{ $banquet->name }}" width="112" height="112" loading="lazy" decoding="async" class="h-14 w-14 shrink-0 rounded-2xl border border-gold-hairline/25 object-cover">
+                                            @else
+                                                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold-hairline/25 bg-gradient-to-br from-primary via-brand-800 to-terracotta font-headline text-title-lg text-white/90">
+                                                    {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($banquet->name, 0, 1)) }}
+                                                </span>
+                                            @endif
+                                            <div class="min-w-0">
+                                                <a href="{{ route('admin.banquets.edit', $banquet) }}" class="font-title text-title-md text-on-espresso hover:text-marigold-gold">{{ $banquet->name }}</a>
+                                                <p class="mt-0.5 truncate font-body text-body-sm text-on-espresso-muted">
+                                                    {{ $banquet->area ? $banquet->area.' · ' : '' }}/{{ $banquet->slug }}
+                                                </p>
+                                            </div>
+                                        </div>
                                     </td>
-                                    <td class="px-4 py-4">
-                                        <x-district-badge :district="$banquet->district" />
+                                    <td class="whitespace-nowrap px-3 py-4">
+                                        <x-admin.district-badge :district="$banquet->district" />
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-4 text-stone-700">{{ number_format($banquet->capacity) }} guests</td>
-                                    <td class="px-4 py-4">
+                                    <td class="whitespace-nowrap px-3 py-4 font-body text-body-sm tabular-nums text-on-espresso">{{ number_format($banquet->capacity) }} guests</td>
+                                    <td class="px-3 py-4">
                                         <x-admin.status-badge :status="$banquet->status" />
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-4 text-xs text-stone-600">
+                                    <td class="whitespace-nowrap px-3 py-4 font-body text-body-sm tabular-nums text-on-espresso-muted">
                                         {{ $banquet->packages_count }} packages · {{ $banquet->gallery_images_count }} images
                                     </td>
-                                    <td class="px-4 py-4">
+                                    <td class="py-4 pl-3 pr-6">
                                         <div class="flex flex-wrap items-center justify-end gap-2">
                                             @if ($banquet->isApproved())
-                                                <a href="{{ route('banquets.show', $banquet) }}" class="inline-flex min-h-9 items-center rounded-lg px-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-100">
+                                                <a href="{{ route('banquets.show', $banquet) }}" class="inline-flex min-h-9 items-center rounded-full px-3 font-label text-label-md text-on-espresso-muted transition-colors duration-state-change hover:text-on-espresso">
                                                     View
                                                 </a>
                                             @endif
-                                            <a href="{{ route('admin.banquets.edit', $banquet) }}" class="inline-flex min-h-9 items-center rounded-lg px-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50">
+                                            <a href="{{ route('admin.banquets.edit', $banquet) }}" class="inline-flex min-h-9 items-center rounded-full border border-gold-hairline/25 px-3 font-label text-label-md text-on-espresso transition-colors duration-state-change hover:border-gold-hairline/55">
                                                 Edit
                                             </a>
                                             @can('approve', $banquet)
                                                 @if ($banquet->status !== App\Enums\BanquetStatus::Approved)
                                                     <form method="POST" action="{{ route('admin.banquets.approve', $banquet) }}">
                                                         @csrf
-                                                        <button type="submit" class="inline-flex min-h-9 items-center rounded-lg bg-emerald-600 px-3 text-sm font-semibold text-white hover:bg-emerald-700">
+                                                        <button type="submit" class="inline-flex min-h-9 items-center rounded-full bg-marigold-gold px-3.5 font-label text-label-md text-on-marigold-gold transition-transform duration-state-change hover:-translate-y-0.5 hover:brightness-105">
                                                             Approve
                                                         </button>
                                                     </form>
@@ -120,7 +133,7 @@
                                                 @if ($banquet->status !== App\Enums\BanquetStatus::Rejected)
                                                     <form method="POST" action="{{ route('admin.banquets.reject', $banquet) }}">
                                                         @csrf
-                                                        <button type="submit" class="inline-flex min-h-9 items-center rounded-lg px-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-50">
+                                                        <button type="submit" class="inline-flex min-h-9 items-center rounded-full border border-terracotta/45 px-3 font-label text-label-md text-terracotta transition-colors duration-state-change hover:bg-terracotta/10">
                                                             Reject
                                                         </button>
                                                     </form>
@@ -137,7 +150,7 @@
         </div>
 
         <div>
-            {{ $banquets->links() }}
+            {{ $banquets->links('admin.partials.pagination') }}
         </div>
     </div>
 @endsection

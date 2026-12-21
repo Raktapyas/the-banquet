@@ -30,6 +30,15 @@ class AdminAccountController extends Controller
         return view('admin.admins.index', [
             'admins' => $admins,
             'superAdmins' => $superAdmins,
+            'stats' => [
+                'total_admins' => $admins->total(),
+                'linked_venues' => User::query()
+                    ->where('role', UserRole::BanquetAdmin->value)
+                    ->whereNotNull('banquet_id')
+                    ->count(),
+                'unassigned_venues' => Banquet::query()->whereDoesntHave('admin')->count(),
+                'super_admins' => $superAdmins->count(),
+            ],
         ]);
     }
 

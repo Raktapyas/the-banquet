@@ -7,6 +7,7 @@ use App\Enums\BookingStatus;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Banquet;
+use App\Models\BlockedDate;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\User;
@@ -36,9 +37,15 @@ class DashboardController extends Controller
                 'approved_venues' => Banquet::query()->where('status', BanquetStatus::Approved)->count(),
                 'pending_bookings' => Booking::query()->whereIn('status', $pendingStatuses)->count(),
                 'successful_payments' => (string) Payment::query()->where('status', PaymentStatus::Success)->sum('amount'),
+                'approved_by_district' => Banquet::query()
+                    ->where('status', BanquetStatus::Approved)
+                    ->selectRaw('district, count(*) as total')
+                    ->groupBy('district')
+                    ->pluck('total', 'district'),
             ],
             'pendingVenues' => Banquet::query()
                 ->where('status', BanquetStatus::Pending)
+                ->withMin('activePackages as min_price_per_plate', 'price_per_plate')
                 ->latest('id')
                 ->limit(5)
                 ->get(),
@@ -47,7 +54,12 @@ class DashboardController extends Controller
                 ->latest('id')
                 ->limit(5)
                 ->get(),
-            'upcomingBlockedDates' => collect(),
+            'upcomingBlockedDates' => BlockedDate::query()
+                ->with('banquet')
+                ->whereDate('date', '>=', today())
+                ->orderBy('date')
+                ->limit(3)
+                ->get(),
         ]);
     }
 

@@ -30,10 +30,20 @@ class PaymentController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $scopedPayments = Payment::query()->when(
+            $user->isBanquetAdmin(),
+            fn ($query) => $query->where('banquet_id', $user->banquet_id ?? 0),
+        );
+
         return view('admin.payments.index', [
             'payments' => $payments,
             'statuses' => PaymentStatus::cases(),
             'status' => $status,
+            'stats' => [
+                'total' => (clone $scopedPayments)->count(),
+                'successful_amount' => (string) (clone $scopedPayments)->where('status', PaymentStatus::Success)->sum('amount'),
+                'pending' => (clone $scopedPayments)->whereIn('status', [PaymentStatus::Initiated, PaymentStatus::Pending])->count(),
+            ],
         ]);
     }
 

@@ -3,24 +3,26 @@
 @section('title', 'Edit '.$package->name)
 
 @section('content')
-    <div class="space-y-6">
-        <div>
-            <a href="{{ route('admin.packages.index') }}" class="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-700">
+    <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+            <a href="{{ route('admin.packages.index') }}" class="inline-flex min-h-9 items-center gap-1.5 self-start font-label text-label-md text-marigold-gold hover:underline">
                 ← Back to packages
             </a>
-            <h1 class="mt-2 font-display text-3xl font-semibold tracking-tight text-stone-900">{{ $package->name }}</h1>
-            <p class="mt-1 text-sm text-stone-600">{{ $package->banquet?->name }} · {{ $package->type->label() }}</p>
+            <span class="font-eyebrow text-eyebrow uppercase text-marigold-gold">Menu</span>
+            <h1 class="font-headline text-headline-lg-mobile text-on-espresso md:text-headline-lg">{{ $package->name }}</h1>
+            <p class="font-body text-body-md text-on-espresso-muted">{{ $package->banquet?->name }} · {{ $package->type->label() }}</p>
         </div>
 
         @include('admin.packages._form')
 
-        <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 sm:p-6">
-            <h2 class="font-display text-xl font-semibold text-rose-900">Delete package</h2>
-            <p class="mt-1 text-sm text-rose-800">Existing bookings keep their package snapshot.</p>
+        <div class="rounded-3xl border border-terracotta/35 bg-terracotta/5 p-5 sm:p-6">
+            <span class="font-eyebrow text-eyebrow uppercase text-terracotta">Danger zone</span>
+            <h2 class="mt-1 font-headline text-headline-sm text-on-espresso">Delete package</h2>
+            <p class="mt-1 font-body text-body-sm text-on-espresso-muted">Existing bookings keep their package snapshot.</p>
             <form method="POST" action="{{ route('admin.packages.destroy', $package) }}" class="mt-4" onsubmit="return confirm('Delete this package?');">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-rose-700 px-4 text-sm font-semibold text-white hover:bg-rose-800">
+                <button type="submit" class="inline-flex min-h-11 items-center rounded-full border border-terracotta/60 bg-terracotta/15 px-5 font-label text-label-md text-terracotta transition-colors duration-state-change hover:bg-terracotta/25">
                     Delete package
                 </button>
             </form>
