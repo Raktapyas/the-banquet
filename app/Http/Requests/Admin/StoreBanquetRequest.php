@@ -46,6 +46,7 @@ class StoreBanquetRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:10000'],
             'amenities' => ['nullable', 'string', 'max:2000'],
             'cover_image' => ['nullable', 'string', 'max:2048'],
+            'cover_image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ];
     }
 
@@ -55,6 +56,7 @@ class StoreBanquetRequest extends FormRequest
     public function banquetData(): array
     {
         $data = $this->validated();
+        unset($data['cover_image_file']);
         $data['amenities'] = $this->parseLines($data['amenities'] ?? null);
 
         return $data;

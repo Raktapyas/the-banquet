@@ -24,6 +24,8 @@
         @php
             $adminUser = auth()->user();
             $consoleLabel = $adminUser->isSuperAdmin() ? 'Console' : 'My venue';
+            $siteLogoUrl = \App\Models\SiteSetting::logoUrl();
+            $siteName = \App\Models\SiteSetting::value('site_name', 'The Banquet');
         @endphp
 
         <div class="flex min-h-screen flex-col xl:flex-row candlelit-grain">
@@ -77,7 +79,12 @@
 
                 <main id="admin-content" class="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
                     <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-6">
-                        @if (session('status'))
+                        @php
+                            $inlineStatuses = ['profile-updated', 'password-updated', 'verification-link-sent'];
+                            $showStatusBanner = session('status') && ! in_array(session('status'), $inlineStatuses, true);
+                        @endphp
+
+                        @if ($showStatusBanner)
                             <div class="rounded-2xl border border-himalayan-pine/60 bg-himalayan-pine/25 px-4 py-3 font-body text-body-sm text-[#B9DCC9]" role="status">
                                 {{ session('status') }}
                             </div>
@@ -89,7 +96,7 @@
                             </div>
                         @endif
 
-                        @if ($errors->any() && ! request()->routeIs('admin.*.create') && ! request()->routeIs('admin.*.edit'))
+                        @if ($errors->any() && ! request()->routeIs('admin.*.create') && ! request()->routeIs('admin.*.edit') && ! request()->routeIs('profile.*'))
                             <div class="rounded-2xl border border-terracotta/50 bg-terracotta/10 px-4 py-3 font-body text-body-sm text-terracotta" role="alert">
                                 Please fix the highlighted fields below.
                             </div>

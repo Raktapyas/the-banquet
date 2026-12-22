@@ -143,4 +143,48 @@ class AdminBlockedDateTest extends TestCase
 
         $this->assertDatabaseHas('blocked_dates', ['id' => $otherBlocked->getKey()]);
     }
+
+    #[Test]
+    public function banquet_admin_does_not_see_a_super_admins_name_on_blocked_dates(): void
+    {
+        $superAdmin = $this->makeSuperAdmin(['name' => 'Hidden Boss']);
+        $banquet = $this->makeBanquet();
+        $admin = $this->makeBanquetAdmin($banquet);
+        $this->makeBlockedDate($banquet, [
+            'created_by' => $superAdmin->getKey(),
+            'reason' => 'Platform hold',
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('admin.blocked-dates.index'));
+
+        $response->assertOk();
+        $response->assertDontSee('Hidden Boss');
+        $response->assertSee('The Banquet Team');
+    }
+
+    #[Test]
+    public function banquet_admin_sees_you_for_their_own_blocked_date(): void
+    {
+        $banquet = $this->makeBanquet();
+        $admin = $this->makeBanquetAdmin($banquet);
+        $this->makeBlockedDate($banquet, ['created_by' => $admin->getKey()]);
+
+        $response = $this->actingAs($admin)->get(route('admin.blocked-dates.index'));
+
+        $response->assertOk();
+        $response->assertSee('You');
+    }
+
+    #[Test]
+    public function super_admin_sees_the_real_creator_name_on_blocked_dates(): void
+    {
+        $superAdmin = $this->makeSuperAdmin(['name' => 'Visible Boss']);
+        $banquet = $this->makeBanquet();
+        $this->makeBlockedDate($banquet, ['created_by' => $superAdmin->getKey()]);
+
+        $response = $this->actingAs($superAdmin)->get(route('admin.blocked-dates.index'));
+
+        $response->assertOk();
+        $response->assertSee('Visible Boss');
+    }
 }

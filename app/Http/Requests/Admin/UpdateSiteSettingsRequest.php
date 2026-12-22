@@ -25,6 +25,8 @@ class UpdateSiteSettingsRequest extends FormRequest
             'viber' => ['nullable', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
             'map_embed_url' => ['nullable', 'url', 'max:2048'],
+            'site_logo_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'remove_site_logo' => ['nullable', 'boolean'],
         ];
     }
 }

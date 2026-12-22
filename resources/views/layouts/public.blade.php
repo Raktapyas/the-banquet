@@ -21,16 +21,25 @@
             Skip to content
         </a>
 
+        @php
+            $siteLogoUrl = \App\Models\SiteSetting::publicUrl($site['site_logo'] ?? null);
+            $siteName = $site['site_name'] ?? 'The Banquet';
+        @endphp
+
         <header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-40 border-b border-outline-variant bg-surface/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
             <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-6 lg:px-8">
-                <a href="{{ route('home') }}" class="flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="The Banquet home">
-                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-marigold-gold shadow-sm">
-                        <x-icon name="sparkles" class="h-5 w-5" />
-                    </span>
-                    <span class="flex flex-col leading-none">
-                        <span class="font-headline text-headline-sm text-on-surface">The Banquet</span>
-                        <span class="mt-1 font-eyebrow text-eyebrow uppercase text-on-surface-variant">Kathmandu Valley</span>
-                    </span>
+                <a href="{{ route('home') }}" class="flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="{{ $siteName }} home">
+                    @if ($siteLogoUrl)
+                        <img src="{{ $siteLogoUrl }}" alt="{{ $siteName }}" class="h-11 w-auto max-w-[200px] object-contain sm:h-12">
+                    @else
+                        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-marigold-gold shadow-sm">
+                            <x-icon name="sparkles" class="h-5 w-5" />
+                        </span>
+                        <span class="flex flex-col leading-none">
+                            <span class="font-headline text-headline-sm text-on-surface">{{ $siteName }}</span>
+                            <span class="mt-1 font-eyebrow text-eyebrow uppercase text-on-surface-variant">Kathmandu Valley</span>
+                        </span>
+                    @endif
                 </a>
 
                 <nav class="hidden items-center gap-6 md:flex" aria-label="Main navigation">
@@ -153,11 +162,17 @@
         <footer class="border-t border-gold-hairline/25 bg-espresso text-on-espresso">
             <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-12 lg:px-8">
                 <div class="flex flex-col gap-4 md:col-span-5">
-                    <a href="{{ route('home') }}" class="inline-flex items-center gap-3 rounded-lg" aria-label="The Banquet home">
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-marigold-gold">
-                            <x-icon name="sparkles" class="h-5 w-5" />
-                        </span>
-                        <span class="font-headline text-headline-sm text-on-espresso">The Banquet</span>
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-3 rounded-lg" aria-label="{{ $siteName }} home">
+                        @if ($siteLogoUrl)
+                            <span class="inline-flex items-center rounded-xl bg-surface px-3 py-2">
+                                <img src="{{ $siteLogoUrl }}" alt="{{ $siteName }}" class="h-9 w-auto max-w-[180px] object-contain">
+                            </span>
+                        @else
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-marigold-gold">
+                                <x-icon name="sparkles" class="h-5 w-5" />
+                            </span>
+                            <span class="font-headline text-headline-sm text-on-espresso">{{ $siteName }}</span>
+                        @endif
                     </a>
                     <p class="max-w-sm font-body text-body-md text-on-espresso/80">
                         Honest banquet discovery across Kathmandu, Lalitpur, and Bhaktapur — compare capacity, check dates, and reserve without an account.

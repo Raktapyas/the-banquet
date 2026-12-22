@@ -6,13 +6,22 @@
 <div class="flex min-h-0 flex-1 flex-col">
     <div class="flex items-center justify-between gap-3 border-b border-gold-hairline/20 px-6 pb-6 pt-7">
         <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-gold-hairline/35 bg-primary">
-                <x-icon name="sparkles" class="h-5 w-5 text-marigold-gold" />
-            </span>
-            <span class="flex flex-col leading-tight">
-                <span class="font-headline text-title-lg tracking-tight text-on-espresso">The Banquet</span>
-                <span class="font-devanagari-sans text-body-sm text-marigold-gold/90">स्वागतम् · {{ $isSuper ? 'Console' : 'Venue Desk' }}</span>
-            </span>
+            @if ($siteLogoUrl)
+                <span class="flex flex-col gap-1.5">
+                    <span class="inline-flex items-center rounded-2xl border border-gold-hairline/35 bg-surface px-2.5 py-2">
+                        <img src="{{ $siteLogoUrl }}" alt="{{ $siteName }}" class="h-8 w-auto max-w-[140px] object-contain">
+                    </span>
+                    <span class="font-devanagari-sans text-body-sm text-marigold-gold/90">स्वागतम् · {{ $isSuper ? 'Console' : 'Venue Desk' }}</span>
+                </span>
+            @else
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-gold-hairline/35 bg-primary">
+                    <x-icon name="sparkles" class="h-5 w-5 text-marigold-gold" />
+                </span>
+                <span class="flex flex-col leading-tight">
+                    <span class="font-headline text-title-lg tracking-tight text-on-espresso">{{ $siteName }}</span>
+                    <span class="font-devanagari-sans text-body-sm text-marigold-gold/90">स्वागतम् · {{ $isSuper ? 'Console' : 'Venue Desk' }}</span>
+                </span>
+            @endif
         </div>
 
         @if (! empty($closeButton))

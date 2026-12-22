@@ -4,7 +4,10 @@ namespace Tests\Feature\Admin;
 
 use App\Enums\BanquetStatus;
 use App\Enums\District;
+use App\Models\Banquet;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -234,5 +237,90 @@ class AdminVenueTest extends TestCase
         $response->assertOk();
         $response->assertSee('Pending Place');
         $response->assertDontSee('Approved Place');
+    }
+
+    #[Test]
+    public function super_admin_can_upload_a_venue_cover_photo(): void
+    {
+        Storage::fake('public');
+        $superAdmin = $this->makeSuperAdmin();
+
+        $response = $this->actingAs($superAdmin)
+            ->post(route('admin.banquets.store'), $this->validBanquetPayload([
+                'cover_image_file' => UploadedFile::fake()->image('cover.jpg', 1200, 800),
+            ]));
+
+        $response->assertSessionHasNoErrors();
+        $banquet = Banquet::query()->where('slug', 'himalaya-hall')->firstOrFail();
+        $this->assertStringStartsWith('/storage/gallery/', $banquet->cover_image);
+        Storage::disk('public')->assertExists(str_replace('/storage/', '', $banquet->cover_image));
+    }
+
+    #[Test]
+    public function banquet_admin_can_replace_their_venue_cover_photo(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('gallery/old.jpg', 'old');
+        $banquet = $this->makeBanquet(['cover_image' => '/storage/gallery/old.jpg']);
+        $admin = $this->makeBanquetAdmin($banquet);
+
+        $response = $this->actingAs($admin)
+            ->put(route('admin.banquets.update', $banquet), $this->validBanquetPayload([
+                'slug' => $banquet->slug,
+                'cover_image_file' => UploadedFile::fake()->image('new.jpg', 1200, 800),
+            ]));
+
+        $response->assertSessionHasNoErrors();
+        $banquet->refresh();
+        $this->assertStringStartsWith('/storage/gallery/', $banquet->cover_image);
+        Storage::disk('public')->assertMissing('gallery/old.jpg');
+        Storage::disk('public')->assertExists(str_replace('/storage/', '', $banquet->cover_image));
+    }
+
+    #[Test]
+    public function clearing_a_venue_cover_removes_the_uploaded_file(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('gallery/old.jpg', 'old');
+        $banquet = $this->makeBanquet(['cover_image' => '/storage/gallery/old.jpg']);
+        $admin = $this->makeBanquetAdmin($banquet);
+
+        $response = $this->actingAs($admin)
+            ->put(route('admin.banquets.update', $banquet), $this->validBanquetPayload([
+                'slug' => $banquet->slug,
+                'cover_image' => null,
+            ]));
+
+        $response->assertSessionHasNoErrors();
+        $this->assertNull($banquet->fresh()->cover_image);
+        Storage::disk('public')->assertMissing('gallery/old.jpg');
+    }
+
+    #[Test]
+    public function venue_cover_upload_rejects_non_image_files(): void
+    {
+        Storage::fake('public');
+        $superAdmin = $this->makeSuperAdmin();
+
+        $response = $this->actingAs($superAdmin)
+            ->post(route('admin.banquets.store'), $this->validBanquetPayload([
+                'cover_image_file' => UploadedFile::fake()->create('cover.txt', 10, 'text/plain'),
+            ]));
+
+        $response->assertSessionHasErrors('cover_image_file');
+        $this->assertDatabaseMissing('banquets', ['slug' => 'himalaya-hall']);
+    }
+
+    #[Test]
+    public function venue_form_renders_the_cover_upload_input(): void
+    {
+        $superAdmin = $this->makeSuperAdmin();
+        $banquet = $this->makeBanquet();
+
+        $this->actingAs($superAdmin)
+            ->get(route('admin.banquets.edit', $banquet))
+            ->assertOk()
+            ->assertSee('enctype="multipart/form-data"', false)
+            ->assertSee('name="cover_image_file"', false);
     }
 }

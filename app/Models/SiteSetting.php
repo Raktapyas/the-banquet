@@ -18,4 +18,20 @@ class SiteSetting extends Model
     {
         return static::query()->where('key', $key)->value('value') ?? $default;
     }
+
+    public static function publicUrl(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        return str_starts_with($path, 'http://') || str_starts_with($path, 'https://')
+            ? $path
+            : asset($path);
+    }
+
+    public static function logoUrl(): ?string
+    {
+        return static::publicUrl(static::value('site_logo'));
+    }
 }

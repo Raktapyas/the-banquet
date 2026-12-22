@@ -104,7 +104,13 @@
                                     <td class="px-3 py-4 font-body text-body-sm text-on-espresso">{{ $blockedDate->banquet?->name }}</td>
                                     <td class="px-3 py-4 font-body text-body-sm text-on-espresso">{{ $blockedDate->time_slot?->label() ?? 'Whole day' }}</td>
                                     <td class="px-3 py-4 font-body text-body-sm text-on-espresso-muted">{{ $blockedDate->reason ?: '—' }}</td>
-                                    <td class="px-3 py-4 font-body text-body-sm text-on-espresso-muted">{{ $blockedDate->createdBy?->name ?? '—' }}</td>
+                                    <td class="px-3 py-4 font-body text-body-sm text-on-espresso-muted">
+                                        @if (auth()->user()->isSuperAdmin())
+                                            {{ $blockedDate->createdBy?->name ?? '—' }}
+                                        @else
+                                            {{ $blockedDate->created_by === auth()->id() ? 'You' : 'The Banquet Team' }}
+                                        @endif
+                                    </td>
                                     <td class="py-4 pl-3 pr-6 text-right">
                                         <form method="POST" action="{{ route('admin.blocked-dates.destroy', $blockedDate) }}" onsubmit="return confirm('Remove this blocked date?');">
                                             @csrf

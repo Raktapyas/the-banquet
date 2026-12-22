@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreBanquetRequest;
 use App\Http\Requests\Admin\UpdateBanquetRequest;
 use App\Models\Banquet;
+use App\Support\PublicStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -58,7 +59,10 @@ class BanquetController extends Controller
 
     public function store(StoreBanquetRequest $request): RedirectResponse
     {
-        $banquet = Banquet::query()->create($request->banquetData());
+        $data = $request->banquetData();
+        $data['cover_image'] = $this->resolveCoverImage($request, $data['cover_image'] ?? null);
+
+        $banquet = Banquet::query()->create($data);
         $banquet->refresh();
 
         return redirect()
@@ -78,7 +82,10 @@ class BanquetController extends Controller
 
     public function update(UpdateBanquetRequest $request, Banquet $banquet): RedirectResponse
     {
-        $banquet->update($request->banquetData());
+        $data = $request->banquetData();
+        $data['cover_image'] = $this->resolveCoverImage($request, $data['cover_image'] ?? null, $banquet);
+
+        $banquet->update($data);
 
         return redirect()
             ->route('admin.banquets.edit', $banquet)
@@ -112,5 +119,20 @@ class BanquetController extends Controller
         $banquet->update(['status' => BanquetStatus::Rejected]);
 
         return back()->with('status', "{$banquet->name} has been rejected.");
+    }
+
+    private function resolveCoverImage(Request $request, ?string $current, ?Banquet $banquet = null): ?string
+    {
+        if ($request->hasFile('cover_image_file')) {
+            PublicStorage::delete($banquet?->cover_image);
+
+            return PublicStorage::store($request->file('cover_image_file'), 'gallery');
+        }
+
+        if ($banquet && $current !== $banquet->cover_image) {
+            PublicStorage::delete($banquet->cover_image);
+        }
+
+        return $current;
     }
 }

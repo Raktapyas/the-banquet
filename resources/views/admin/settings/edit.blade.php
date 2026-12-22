@@ -16,7 +16,7 @@
             $hintClass = 'mt-1 font-body text-body-sm text-on-espresso-muted/75';
         @endphp
 
-        <form method="POST" action="{{ route('admin.settings.update') }}" class="flex flex-col gap-6">
+        <form method="POST" enctype="multipart/form-data" action="{{ route('admin.settings.update') }}" class="flex flex-col gap-6">
             @csrf
             @method('PUT')
 
@@ -38,6 +38,33 @@
                             <label for="tagline" class="{{ $labelClass }}">Tagline</label>
                             <input id="tagline" name="tagline" type="text" value="{{ old('tagline', $settings['tagline'] ?? '') }}" class="{{ $inputClass }}">
                             <x-input-error :messages="$errors->get('tagline')" class="mt-1 !text-terracotta" />
+                        </div>
+
+                        <div>
+                            <label for="site_logo_file" class="{{ $labelClass }}">Site logo</label>
+
+                            @php $logoUrl = \App\Models\SiteSetting::publicUrl($settings['site_logo'] ?? null); @endphp
+
+                            @if ($logoUrl)
+                                <div class="mt-2 flex items-center rounded-2xl border border-gold-hairline/20 bg-surface px-3 py-2">
+                                    <img src="{{ $logoUrl }}" alt="Current site logo" class="h-10 w-auto max-w-[180px] object-contain">
+                                </div>
+                            @endif
+
+                            <input id="site_logo_file" name="site_logo_file" type="file" accept="image/jpeg,image/png,image/webp" class="mt-2 block w-full rounded-2xl border border-gold-hairline/25 bg-espresso px-3 py-2 text-sm text-on-espresso file:mr-3 file:rounded-full file:border-0 file:bg-marigold-gold/15 file:px-3 file:py-2 file:font-label file:text-label-md file:text-marigold-gold">
+                            <p class="{{ $hintClass }}">JPG, PNG, or WebP, up to 4 MB. Replaces the sparkles mark and wordmark site-wide.</p>
+                            <x-input-error :messages="$errors->get('site_logo_file')" class="mt-1 !text-terracotta" />
+
+                            @if ($logoUrl)
+                                <div class="mt-3">
+                                    <input type="hidden" name="remove_site_logo" value="0">
+                                    <label class="inline-flex min-h-11 items-center gap-2.5 font-body text-body-md text-on-espresso">
+                                        <input type="checkbox" name="remove_site_logo" value="1" @checked(old('remove_site_logo')) class="h-5 w-5 rounded border-gold-hairline/40 text-marigold-gold focus:ring-marigold-gold/40">
+                                        Remove current logo
+                                    </label>
+                                    <x-input-error :messages="$errors->get('remove_site_logo')" class="mt-1 !text-terracotta" />
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </section>

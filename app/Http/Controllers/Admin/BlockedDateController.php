@@ -19,7 +19,7 @@ class BlockedDateController extends Controller
         $user = $request->user();
 
         $blockedDates = BlockedDate::query()
-            ->with(['banquet', 'createdBy'])
+            ->with($user->isSuperAdmin() ? ['banquet', 'createdBy'] : ['banquet'])
             ->when(
                 $user->isBanquetAdmin(),
                 fn ($query) => $query->where('banquet_id', $user->banquet_id ?? 0),

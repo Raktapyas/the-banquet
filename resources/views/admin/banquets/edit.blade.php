@@ -54,7 +54,7 @@
 
             @if (auth()->user()->isBanquetAdmin())
                 <p class="rounded-2xl border border-marigold-gold/35 bg-primary/25 px-4 py-3 font-body text-body-sm text-on-espresso-muted">
-                    Changes save immediately. Public visibility is controlled by a super admin's approval.
+                    Changes save immediately. Public visibility is controlled by The Banquet team's approval.
                 </p>
             @endif
         </div>

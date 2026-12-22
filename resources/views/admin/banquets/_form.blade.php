@@ -8,7 +8,7 @@
     $hintClass = 'mt-1 font-body text-body-sm text-on-espresso-muted/75';
 @endphp
 
-<form method="POST" action="{{ $editing ? route('admin.banquets.update', $banquet) : route('admin.banquets.store') }}" class="flex flex-col gap-6">
+<form method="POST" enctype="multipart/form-data" action="{{ $editing ? route('admin.banquets.update', $banquet) : route('admin.banquets.store') }}" class="flex flex-col gap-6">
     @csrf
     @if ($editing)
         @method('PUT')
@@ -98,8 +98,27 @@
             <div>
                 <label for="cover_image" class="{{ $labelClass }}">Cover image path or URL</label>
                 <input id="cover_image" name="cover_image" type="text" value="{{ old('cover_image', $banquet->cover_image) }}" placeholder="/images/venues/example.jpg" class="{{ $inputClass }}">
+                <p class="{{ $hintClass }}">Optional fallback. An uploaded cover file replaces this path.</p>
                 <x-input-error :messages="$errors->get('cover_image')" class="mt-1 !text-terracotta" />
             </div>
+        </div>
+
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label for="cover_image_file" class="{{ $labelClass }}">Upload cover photo</label>
+                <input id="cover_image_file" name="cover_image_file" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1.5 block w-full rounded-2xl border border-gold-hairline/25 bg-espresso px-3 py-2 text-sm text-on-espresso file:mr-3 file:rounded-full file:border-0 file:bg-marigold-gold/15 file:px-3 file:py-2 file:font-label file:text-label-md file:text-marigold-gold">
+                <p class="{{ $hintClass }}">JPG, PNG, or WebP, up to 4 MB. Uploading replaces the cover image path.</p>
+                <x-input-error :messages="$errors->get('cover_image_file')" class="mt-1 !text-terracotta" />
+            </div>
+
+            @if ($banquet->coverImageUrl())
+                <div class="sm:col-span-2">
+                    <p class="{{ $labelClass }}">Current cover</p>
+                    <div class="mt-2 overflow-hidden rounded-2xl border border-gold-hairline/20 bg-espresso">
+                        <img src="{{ $banquet->coverImageUrl() }}" alt="Current cover photo for {{ $banquet->name }}" class="aspect-[16/9] w-full object-cover">
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 
